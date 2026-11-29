@@ -1,0 +1,74 @@
+{
+  "policy": "smolvla",
+  "checkpoint": "simulations/so101/results/policies/smolvla/checkpoints/002400/pretrained_model",
+  "seed": 101,
+  "nominal_start": false,
+  "fps": 25,
+  "action_steps": 12,
+  "action_smoothing": 0.65,
+  "video_episode": 1,
+  "successes": 1,
+  "episodes": [
+    {
+      "episode": 1,
+      "offset_mm": [
+        10.64,
+        -3.37
+      ],
+      "grasped": false,
+      "lift_cm": 0.0,
+      "final_xy_cm": 21.14,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 2,
+      "offset_mm": [
+        6.84,
+        2.19
+      ],
+      "grasped": true,
+      "lift_cm": 4.42,
+      "final_xy_cm": 20.93,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 3,
+      "offset_mm": [
+        -4.94,
+        10.15
+      ],
+      "grasped": true,
+      "lift_cm": 5.39,
+      "final_xy_cm": 0.96,
+      "stable_seconds": 0.648,
+      "success": true
+    },
+    {
+      "episode": 4,
+      "offset_mm": [
+        8.86,
+        -3.26
+      ],
+      "grasped": false,
+      "lift_cm": 0.41,
+      "final_xy_cm": 20.45,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 5,
+      "offset_mm": [
+        11.36,
+        -6.61
+      ],
+      "grasped": false,
+      "lift_cm": 0.15,
+      "final_xy_cm": 21.95,
+      "stable_seconds": 0.0,
+      "success": false
+    }
+  ],
+  "denoise_steps": 10
+}

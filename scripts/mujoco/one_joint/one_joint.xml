@@ -1,0 +1,32 @@
+<!-- @file one_joint.xml
+     @brief 无重力的单关节教学场景，包含位置执行器、末端参考点和俯视相机。
+-->
+<mujoco model="one_joint">
+  <!-- XML 中的角度用弧度表示。关闭重力，便于观察执行器驱动关节的过程。 -->
+  <compiler angle="radian"/>
+  <!-- 仿真时间步长 -->
+  <option timestep="0.002" gravity="0 0 0"/>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.18 0.22 0.28"
+             rgb2="0.22 0.26 0.32" width="64" height="64"/>
+    <material name="grid" texture="grid" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <!-- 相机从 +Z 向下看，格子地板只用于显示。 -->
+    <camera name="top" pos="0.14 0 0.65" quat="1 0 0 0" fovy="38"/>
+    <geom name="visual_floor" type="plane" pos="0 0 -0.065" size="0.5 0.5 0.05"
+          material="grid" contype="0" conaffinity="0"/>
+    <body name="arm">
+      <!-- hinge 是单轴转动关节，这里绕局部 Z 轴转动，damping 表示关节阻尼。 -->
+      <joint name="pivot" type="hinge" axis="0 0 1" damping="1"/>
+      <!-- 用质量为 1 kg、半径为 0.03 m 的胶囊体表示杆，fromto 指定中心轴的两个端点。 -->
+      <geom type="capsule" fromto="0 0 0 0.3 0 0" size="0.03" mass="1" rgba="0.3 0.65 0.95 1"/>
+      <!-- 标记点位于杆的局部 +X 方向 0.3 m 处，会随杆一起转动。 -->
+      <site name="tip" pos="0.3 0 0" size="0.035" rgba="1 0.38 0.12 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- 位置执行器根据目标角与当前角度的误差施加力矩，kp 是位置反馈增益。 -->
+    <position name="servo" joint="pivot" kp="8"/>
+  </actuator>
+</mujoco>

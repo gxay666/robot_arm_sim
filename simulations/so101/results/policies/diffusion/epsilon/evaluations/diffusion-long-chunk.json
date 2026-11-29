@@ -1,0 +1,72 @@
+{
+  "policy": "diffusion",
+  "checkpoint": "simulations/so101/results/policies/diffusion/epsilon/checkpoints/004200/pretrained_model",
+  "seed": 101,
+  "fps": 25,
+  "action_steps": 16,
+  "video_episode": 1,
+  "successes": 1,
+  "episodes": [
+    {
+      "episode": 1,
+      "offset_mm": [
+        10.64,
+        -3.37
+      ],
+      "grasped": false,
+      "lift_cm": 0.39,
+      "final_xy_cm": 21.26,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 2,
+      "offset_mm": [
+        6.84,
+        2.19
+      ],
+      "grasped": false,
+      "lift_cm": 0.21,
+      "final_xy_cm": 20.56,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 3,
+      "offset_mm": [
+        -4.94,
+        10.15
+      ],
+      "grasped": true,
+      "lift_cm": 5.64,
+      "final_xy_cm": 1.17,
+      "stable_seconds": 1.176,
+      "success": true
+    },
+    {
+      "episode": 4,
+      "offset_mm": [
+        8.86,
+        -3.26
+      ],
+      "grasped": false,
+      "lift_cm": 0.55,
+      "final_xy_cm": 20.6,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 5,
+      "offset_mm": [
+        11.36,
+        -6.61
+      ],
+      "grasped": false,
+      "lift_cm": 0.18,
+      "final_xy_cm": 21.59,
+      "stable_seconds": 0.0,
+      "success": false
+    }
+  ],
+  "denoise_steps": 50
+}

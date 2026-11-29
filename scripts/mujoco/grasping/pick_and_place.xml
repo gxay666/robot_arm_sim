@@ -1,0 +1,48 @@
+<!-- @file pick_and_place.xml
+     @brief 滑轨双指夹爪抓放场景，包含托盘、自由方块和两路相机。
+-->
+<mujoco model="pick_and_place">
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.18 0.22 0.28"
+             rgb2="0.26 0.30 0.36" width="64" height="64"/>
+    <material name="grid" texture="grid" texrepeat="5 5"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.5"/>
+    <camera name="overhead" pos="0 0 0.75" quat="1 0 0 0" fovy="43"/>
+    <geom name="floor" type="plane" size="1 1 0.02" material="grid"
+          contype="1" conaffinity="2"/>
+    <geom name="tray" type="box" pos="0.18 0 0.005" size="0.066 0.065 0.005"
+          rgba="0.27 0.76 0.53 1" contype="1" conaffinity="2"/>
+    <body name="cube" pos="-0.18 0 0.025">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.025 0.025 0.025" mass="0.035"
+            rgba="1 0.45 0.16 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="5"/>
+    </body>
+    <body name="gripper" pos="-0.18 0 0.22">
+      <joint name="travel" type="slide" axis="1 0 0" damping="10"/>
+      <joint name="height" type="slide" axis="0 0 1" damping="10"/>
+      <geom type="box" pos="0 0 0.05" size="0.045 0.083 0.013" mass="0.35"
+            rgba="0.26 0.62 0.89 1" contype="0" conaffinity="0"/>
+      <!-- 手爪相机的位姿相对于 gripper，会跟随夹爪移动。 -->
+      <camera name="gripper_camera" pos="0.10 -0.10 0.16" quat="1 0 0 0" fovy="62"/>
+      <body name="left_finger" pos="0 0.065 0">
+        <joint name="left" type="slide" axis="0 -1 0" range="0 0.055" damping="2"/>
+        <geom name="left_pad" type="box" size="0.031 0.010 0.035" mass="0.06"
+              rgba="0.41 0.78 1 1" friction="0.8 0.005 0.0001" contype="4" conaffinity="2"/>
+      </body>
+      <body name="right_finger" pos="0 -0.065 0">
+        <joint name="right" type="slide" axis="0 1 0" range="0 0.055" damping="2"/>
+        <geom name="right_pad" type="box" size="0.031 0.010 0.035" mass="0.06"
+              rgba="0.41 0.78 1 1" friction="0.8 0.005 0.0001" contype="4" conaffinity="2"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="travel_motor" joint="travel" kp="300"/>
+    <position name="height_motor" joint="height" kp="500"/>
+    <position name="left_motor" joint="left" kp="180"/>
+    <position name="right_motor" joint="right" kp="180"/>
+  </actuator>
+</mujoco>

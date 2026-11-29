@@ -1,0 +1,36 @@
+<!-- @file sliding_friction.xml
+     @brief 使用两组地面接触摩擦参数对照等初速滑块的运动。
+-->
+<mujoco model="sliding_friction">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <default>
+    <default class="slider">
+      <!-- 两个滑块共用形状、尺寸和质量。 -->
+      <geom type="box" size="0.06 0.06 0.04" mass="0.20"/>
+    </default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.18 0.22 0.28"
+             rgb2="0.26 0.30 0.36" width="64" height="64"/>
+    <material name="grid" texture="grid" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 2"/>
+    <geom name="floor" type="plane" size="1 1 0.05" material="grid"/>
+    <body name="low_box" pos="-0.45 -0.17 0.04">
+      <freejoint name="low_slide"/>
+      <geom name="low_geom" class="slider" rgba="0.23 0.74 0.95 1"/>
+    </body>
+    <body name="high_box" pos="-0.45 0.17 0.04">
+      <freejoint name="high_slide"/>
+      <geom name="high_geom" class="slider" rgba="1 0.53 0.18 1"/>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- condim=3：法向约束和两个切向摩擦方向。friction 的前两个值对应切向。 -->
+    <pair name="low_friction" geom1="floor" geom2="low_geom"
+          condim="3" friction="0.15 0.15 0 0 0"/>
+    <pair name="high_friction" geom1="floor" geom2="high_geom"
+          condim="3" friction="0.60 0.60 0 0 0"/>
+  </contact>
+</mujoco>

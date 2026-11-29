@@ -1,0 +1,9 @@
+/docs/
+/.venv/
+__pycache__/
+*.py[cod]
+/MUJOCO_LOG.TXT
+/simulations/so101/results/policies/**/checkpoints/
+/simulations/so101/results/policies/**/logs/
+/simulations/so101/results/policies/demos/*
+!/simulations/so101/results/policies/demos/demo_results.json

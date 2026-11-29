@@ -1,0 +1,71 @@
+{
+  "policy": "act",
+  "checkpoint": "simulations/so101/results/policies/act/checkpoints/006000/pretrained_model",
+  "seed": 101,
+  "fps": 25,
+  "action_steps": 8,
+  "video_episode": 1,
+  "successes": 5,
+  "episodes": [
+    {
+      "episode": 1,
+      "offset_mm": [
+        10.64,
+        -3.37
+      ],
+      "grasped": true,
+      "lift_cm": 5.63,
+      "final_xy_cm": 0.62,
+      "stable_seconds": 1.102,
+      "success": true
+    },
+    {
+      "episode": 2,
+      "offset_mm": [
+        6.84,
+        2.19
+      ],
+      "grasped": true,
+      "lift_cm": 5.69,
+      "final_xy_cm": 0.16,
+      "stable_seconds": 1.06,
+      "success": true
+    },
+    {
+      "episode": 3,
+      "offset_mm": [
+        -4.94,
+        10.15
+      ],
+      "grasped": true,
+      "lift_cm": 5.64,
+      "final_xy_cm": 0.5,
+      "stable_seconds": 1.264,
+      "success": true
+    },
+    {
+      "episode": 4,
+      "offset_mm": [
+        8.86,
+        -3.26
+      ],
+      "grasped": true,
+      "lift_cm": 5.72,
+      "final_xy_cm": 0.5,
+      "stable_seconds": 0.926,
+      "success": true
+    },
+    {
+      "episode": 5,
+      "offset_mm": [
+        11.36,
+        -6.61
+      ],
+      "grasped": true,
+      "lift_cm": 5.76,
+      "final_xy_cm": 1.0,
+      "stable_seconds": 0.606,
+      "success": true
+    }
+  ]
+}

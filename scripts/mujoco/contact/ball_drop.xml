@@ -1,0 +1,21 @@
+<!-- @file ball_drop.xml
+     @brief 自由落球和平面的接触场景，用于比较碰撞法向力与静止支撑力。
+-->
+<mujoco model="ball_drop">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.18 0.22 0.28"
+             rgb2="0.26 0.30 0.36" width="64" height="64"/>
+    <material name="grid" texture="grid" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 2"/>
+    <!-- 平面位于世界 z=0，参与碰撞。 -->
+    <geom name="floor" type="plane" size="1 1 0.05" material="grid"/>
+    <body name="ball" pos="0 0 0.45">
+      <!-- freejoint 允许小球在空间中平移和转动。 -->
+      <freejoint/>
+      <geom name="ball_geom" type="sphere" size="0.05" mass="0.40" rgba="1 0.38 0.12 1"/>
+    </body>
+  </worldbody>
+</mujoco>

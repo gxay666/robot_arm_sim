@@ -1,0 +1,74 @@
+{
+  "policy": "diffusion",
+  "checkpoint": "simulations/so101/results/policies/diffusion/sample/checkpoints/002600/pretrained_model",
+  "seed": 101,
+  "nominal_start": false,
+  "fps": 25,
+  "action_steps": 8,
+  "action_smoothing": 1.0,
+  "video_episode": 1,
+  "successes": 3,
+  "episodes": [
+    {
+      "episode": 1,
+      "offset_mm": [
+        10.64,
+        -3.37
+      ],
+      "grasped": true,
+      "lift_cm": 5.74,
+      "final_xy_cm": 0.29,
+      "stable_seconds": 1.054,
+      "success": true
+    },
+    {
+      "episode": 2,
+      "offset_mm": [
+        6.84,
+        2.19
+      ],
+      "grasped": true,
+      "lift_cm": 5.67,
+      "final_xy_cm": 0.3,
+      "stable_seconds": 1.186,
+      "success": true
+    },
+    {
+      "episode": 3,
+      "offset_mm": [
+        -4.94,
+        10.15
+      ],
+      "grasped": false,
+      "lift_cm": 0.11,
+      "final_xy_cm": 21.66,
+      "stable_seconds": 0.0,
+      "success": false
+    },
+    {
+      "episode": 4,
+      "offset_mm": [
+        8.86,
+        -3.26
+      ],
+      "grasped": true,
+      "lift_cm": 5.74,
+      "final_xy_cm": 0.89,
+      "stable_seconds": 0.758,
+      "success": true
+    },
+    {
+      "episode": 5,
+      "offset_mm": [
+        11.36,
+        -6.61
+      ],
+      "grasped": true,
+      "lift_cm": 5.22,
+      "final_xy_cm": 19.25,
+      "stable_seconds": 0.0,
+      "success": false
+    }
+  ],
+  "denoise_steps": 20
+}
